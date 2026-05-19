@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event | InAmigos Foundation</title>
+    <meta
+      name="description"
+      content="View InAmigos Foundation event details, related events, timeline, and gallery in one dynamic page."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .event-hero {
+        padding: 128px 0 84px;
+        color: var(--white);
+        background: linear-gradient(
+          135deg,
+          rgba(15, 47, 86, 0.96),
+          rgba(11, 191, 138, 0.82)
+        );
+        overflow: hidden;
+        position: relative;
+      }
+
+      .event-hero::before,
+      .event-hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .event-hero::before {
+        width: 280px;
+        height: 280px;
+        left: -60px;
+        top: 20px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 176, 32, 0.35),
+          rgba(255, 176, 32, 0)
+        );
+      }
+
+      .event-hero::after {
+        width: 320px;
+        height: 320px;
+        right: -90px;
+        bottom: -90px;
+        background: radial-gradient(
+          circle,
+          rgba(77, 168, 255, 0.32),
+          rgba(77, 168, 255, 0)
+        );
+      }
+
+      .event-hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .event-hero h1 {
+        font-size: clamp(2.4rem, 5vw, 4.4rem);
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+
+      .event-hero p {
+        font-size: 1.08rem;
+        color: #e6f4ff;
+        max-width: 640px;
+      }
+
+      .highlight-panel {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 24px;
+        padding: 28px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      }
+
+      .highlight-panel img {
+        width: 100%;
+        height: 270px;
+        object-fit: cover;
+        border-radius: 18px;
+        margin-bottom: 18px;
+        border: 4px solid rgba(255, 255, 255, 0.85);
+      }
+
+      .event-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 18px 0;
+      }
+
+      .event-meta span {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 8px 12px;
+        border-radius: 999px;
+      }
+
+      .event-section {
+        padding: 90px 0;
+        background: linear-gradient(180deg, var(--bg-light), var(--bg-alt));
+      }
+
+      .event-layout {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+      }
+
+      .event-card-detail,
+      .timeline-card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 28px;
+        border: 1px solid #dce9f6;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .timeline-list {
+        display: grid;
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .timeline-item {
+        padding-left: 18px;
+        border-left: 4px solid var(--secondary);
+      }
+
+      .timeline-item h4 {
+        color: var(--primary);
+        margin-bottom: 4px;
+      }
+
+      .related-events {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #dce9f6;
+      }
+
+      .related-events h4 {
+        color: var(--primary);
+        margin-bottom: 14px;
+      }
+
+      .related-events-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .related-event-link {
+        display: block;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, #f7fbff, #eef6ff);
+        border: 1px solid #d8e6f3;
+        color: var(--text-dark);
+        transition: var(--transition);
+      }
+
+      .related-event-link strong {
+        display: block;
+        color: var(--primary);
+        margin-bottom: 4px;
+      }
+
+      .related-event-link span {
+        color: var(--text-gray);
+        font-size: 0.92rem;
+      }
+
+      .related-event-link:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .event-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .event-gallery img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 16px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .event-page-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .event-page-list a {
+        color: var(--secondary-dark);
+        font-weight: 600;
+      }
+
+      @media (max-width: 900px) {
+        .event-hero-grid,
+        .event-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .event-gallery {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <nav>
+      <div class="nav-container">
+        <a href="index.html#home" class="logo" aria-label="InAmigos home">
+          <img
+            src="https://inamigosfoundation.org.in/public/storage/settings/1744214680.jpg"
+            alt="InAmigos Foundation logo"
+            class="logo-mark"
+          />
+          <span>InAmigos<span class="logo-dot">.</span></span>
+        </a>
+        <div
+          class="nav-links"
+          style="display: flex; align-items: center; gap: 14px"
+        >
+          <a href="index.html#events">Back to Home</a>
+          <a href="join-us.html" class="btn btn-primary btn-small">Join Us</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="content">
+      <section class="event-hero">
+        <div class="container event-hero-grid">
+          <div>
+            <p
+              id="eventEyebrow"
+              style="
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                font-weight: 700;
+                color: #dff6ff;
+              "
+            >
+              Recent Events 2025
+            </p>
+            <h1 id="eventTitle">Event title</h1>
+            <p id="eventIntro"></p>
+            <div class="event-meta" id="eventMeta"></div>
+            <a href="#event-detail" class="btn btn-outline"
+              >Explore event details</a
+            >
+          </div>
+
+          <aside class="highlight-panel">
+            <img id="heroImage" src="" alt="" />
+            <h2
+              id="heroSubtitle"
+              style="margin-bottom: 8px; color: var(--white)"
+            ></h2>
+            <p id="heroText" style="color: #edf8ff; margin-bottom: 0"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="event-detail" class="event-section">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="detailHeading">Event details</h2>
+            <p id="detailLead">Read more about the selected event.</p>
+          </div>
+
+          <div class="event-layout">
+            <article class="event-card-detail">
+              <img
+                id="detailImage"
+                src=""
+                alt=""
+                style="
+                  width: 100%;
+                  height: 320px;
+                  object-fit: cover;
+                  border-radius: 18px;
+                  margin-bottom: 20px;
+                "
+              />
+              <div class="event-meta" id="detailMeta"></div>
+              <h3
+                id="detailTitle"
+                style="
+                  color: var(--primary);
+                  font-size: 1.8rem;
+                  margin-bottom: 12px;
+                "
+              ></h3>
+              <p
+                id="detailText1"
+                style="color: var(--text-gray); margin-bottom: 16px"
+              ></p>
+              <p
+                id="detailText2"
+                style="color: var(--text-gray); margin-bottom: 16px"
+              ></p>
+              <div class="profile-actions">
+                <a href="index.html#events" class="btn btn-primary btn-small"
+                  >Back to Events</a
+                >
+                <a
+                  href="join-us.html"
+                  class="btn btn-outline btn-small"
+                  style="color: var(--primary); border-color: var(--primary)"
+                  >Volunteer with us</a
+                >
+              </div>
+              <div class="event-gallery" id="eventGallery"></div>
+            </article>
+
+            <aside class="timeline-card">
+              <h3 style="color: var(--primary); margin-bottom: 10px">
+                Timeline
+              </h3>
+              <div class="timeline-list" id="timelineList"></div>
+
+              <div class="related-events">
+                <h4>Related events</h4>
+                <div class="related-events-list" id="relatedEventsList"></div>
+              </div>
+
+              <div class="event-page-list">
+                <a id="prevEventLink" href="#">Previous / related event</a>
+                <a id="nextEventLink" href="#">Next / related event</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        const eventData = [
+          {
+            id: "happiness",
+            title: "International Day of Happiness 2025",
+            shortTitle: "International Day of Happiness",
+            intro:
+              "A community-centered celebration focused on joy, positivity, and well-being through engaging activities and inspiring discussions.",
+            subtitle: "Celebrating happiness with purpose",
+            heroText:
+              "InAmigos Foundation uses moments like these to connect communities, raise awareness, and inspire practical action.",
+            date: "20 March 2025",
+            tags: ["Community", "Awareness Drive"],
+            image:
+              "https://inamigosfoundation.org.in/public/storage/events/1738135259.jpeg",
+            detailHeading: "International Day of Happiness 2025",
+            detailLead:
+              "Read more about the event selected from the homepage card.",
+            detailTitle: "Celebrating happiness with purpose",
+            detailText1:
+              "The International Day of Happiness was highlighted as a community-centered celebration focused on joy, positivity, and well-being. The event encouraged meaningful engagement and positive conversations that support collective mental and social wellness.",
+            detailText2:
+              "InAmigos Foundation uses moments like these to connect communities, raise awareness, and inspire practical action. The event also reflects the organization’s wider mission: making compassion visible through service.",
+            timeline: [
+              {
+                title: "20 March 2025",
+                text: "International Day of Happiness awareness event.",
+              },
+              {
+                title: "Community response",
+                text: "Spreading joy, positivity, and mental well-being.",
+              },
+            ],
+            gallery: [
+              "https://inamigosfoundation.org.in/public/storage/events/1738135259.jpeg",
+              "https://inamigosfoundation.org.in/public/storage/events/1738135259.jpeg",
+              "https://inamigosfoundation.org.in/public/storage/events/1738135259.jpeg",
+            ],
+            related: ["women", "water"],
+          },
+          {
+            id: "women",
+            title: "International Day of Women and Girls in Science 2025",
+            shortTitle: "Women and Girls in Science",
+            intro:
+              "A celebration of education, inclusion, and opportunity for girls and women in STEM.",
+            subtitle: "Inspiring future scientists",
+            heroText:
+              "The event promotes gender equality and participation in science through community awareness and meaningful discussions.",
+            date: "11 February 2025",
+            tags: ["Education", "STEM Awareness"],
+            image:
+              "https://inamigosfoundation.org.in/public/storage/events/1738134836.jpeg",
+            detailHeading:
+              "International Day of Women and Girls in Science 2025",
+            detailLead:
+              "What this event focused on and how it connects to InAmigos’ mission.",
+            detailTitle: "Celebrating women and girls in science",
+            detailText1:
+              "This event emphasized education and gender equality in STEM. It encouraged wider community participation and highlighted the importance of providing equal opportunities for girls and women.",
+            detailText2:
+              "InAmigos Foundation continues to support educational awareness through initiatives that build confidence, access, and real-world impact.",
+            timeline: [
+              {
+                title: "11 February 2025",
+                text: "Event highlight and awareness message.",
+              },
+              {
+                title: "Community outreach",
+                text: "Inspiring people to support women in science.",
+              },
+            ],
+            gallery: [
+              "https://inamigosfoundation.org.in/public/storage/events/1738134836.jpeg",
+              "https://inamigosfoundation.org.in/public/storage/events/1738134836.jpeg",
+              "https://inamigosfoundation.org.in/public/storage/events/1738134836.jpeg",
+            ],
+            related: ["happiness", "water"],
+          },
+          {
+            id: "water",
+            title: "World Water Day 2025",
+            shortTitle: "World Water Day 2025",
+            intro:
+              "A community and environment focused event highlighting the importance of water conservation and collective action.",
+            subtitle: "Protecting clean water for all",
+            heroText:
+              "The event inspired collective responsibility to conserve water and support a cleaner, healthier environment.",
+            date: "22 March 2025",
+            tags: ["Community", "Environment"],
+            image:
+              "https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg",
+            detailHeading: "World Water Day 2025",
+            detailLead:
+              "Why this event matters for communities and future generations.",
+            detailTitle: "Protecting water for the future",
+            detailText1:
+              "World Water Day 2025 emphasized the need to conserve water resources and act responsibly as a community. The message centered on access, sustainability, and shared environmental action.",
+            detailText2:
+              "InAmigos Foundation connects such events to practical awareness campaigns and ongoing service work that encourages positive change.",
+            timeline: [
+              {
+                title: "22 March 2025",
+                text: "World Water Day awareness activity.",
+              },
+              {
+                title: "Community response",
+                text: "Encouraging people to conserve water and support environmental care.",
+              },
+            ],
+            gallery: [
+              "https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg",
+              "https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg",
+              "https://inamigosfoundation.org.in/public/storage/events/1738238109.jpg",
+            ],
+            related: ["happiness", "women"],
+          },
+        ];
+
+        const relatedTitles = {
+          happiness: "International Day of Happiness",
+          women: "Women and Girls in Science",
+          water: "World Water Day 2025",
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const eventId = params.get("event") || "happiness";
+        const selectedEvent =
+          eventData.find((item) => item.id === eventId) || eventData[0];
+        const relatedEvents = eventData.filter((item) =>
+          selectedEvent.related.includes(item.id),
+        );
+        const timelineList = document.getElementById("timelineList");
+        const relatedEventsList = document.getElementById("relatedEventsList");
+        const eventGallery = document.getElementById("eventGallery");
+
+        document.title = `${selectedEvent.title} | InAmigos Foundation`;
+
+        document.getElementById("eventTitle").textContent = selectedEvent.title;
+        document.getElementById("eventIntro").textContent = selectedEvent.intro;
+        document.getElementById("heroImage").src = selectedEvent.image;
+        document.getElementById("heroImage").alt = selectedEvent.title;
+        document.getElementById("heroSubtitle").textContent =
+          selectedEvent.subtitle;
+        document.getElementById("heroText").textContent =
+          selectedEvent.heroText;
+        document.getElementById("detailHeading").textContent =
+          selectedEvent.detailHeading;
+        document.getElementById("detailLead").textContent =
+          selectedEvent.detailLead;
+        document.getElementById("detailImage").src = selectedEvent.image;
+        document.getElementById("detailImage").alt = selectedEvent.title;
+        document.getElementById("detailTitle").textContent =
+          selectedEvent.detailTitle;
+        document.getElementById("detailText1").textContent =
+          selectedEvent.detailText1;
+        document.getElementById("detailText2").textContent =
+          selectedEvent.detailText2;
+
+        document.getElementById("eventMeta").innerHTML = [
+          `<span>${selectedEvent.date}</span>`,
+          ...selectedEvent.tags.map((tag) => `<span>${tag}</span>`),
+        ].join("");
+
+        document.getElementById("detailMeta").innerHTML = [
+          `<span><i class="far fa-calendar-alt"></i> ${selectedEvent.date}</span>`,
+          ...selectedEvent.tags.map((tag) => `<span>${tag}</span>`),
+        ].join("");
+
+        timelineList.innerHTML = selectedEvent.timeline
+          .map(
+            (item) => `
+              <div class="timeline-item">
+                <h4>${item.title}</h4>
+                <p style="color: var(--text-gray); margin-bottom: 0;">${item.text}</p>
+              </div>
+            `,
+          )
+          .join("");
+
+        relatedEventsList.innerHTML = relatedEvents
+          .map(
+            (item) => `
+              <a class="related-event-link" href="event.html?event=${item.id}">
+                <strong>${item.shortTitle}</strong>
+                <span>${item.intro}</span>
+              </a>
+            `,
+          )
+          .join("");
+
+        eventGallery.innerHTML = selectedEvent.gallery
+          .map(
+            (src, index) => `
+              <img src="${src}" alt="${selectedEvent.title} image ${index + 1}" />
+            `,
+          )
+          .join("");
+
+        const relatedIds = selectedEvent.related;
+        const currentIndex = relatedIds.indexOf(
+          relatedEvents[0] && relatedEvents[0].id,
+        );
+        const previous =
+          relatedEvents[0] ||
+          eventData.find((item) => item.id !== selectedEvent.id);
+        const next =
+          relatedEvents[1] ||
+          eventData.find(
+            (item) => item.id !== selectedEvent.id && item.id !== previous.id,
+          );
+
+        const prevLink = document.getElementById("prevEventLink");
+        const nextLink = document.getElementById("nextEventLink");
+        prevLink.href = `event.html?event=${previous.id}`;
+        prevLink.textContent = `Previous / related event: ${previous.shortTitle}`;
+        nextLink.href = `event.html?event=${next.id}`;
+        nextLink.textContent = `Next / related event: ${next.shortTitle}`;
+      })();
+    </script>
+  </body>
+</html>

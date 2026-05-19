@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Volunteer Profile | InAmigos Foundation</title>
+    <meta
+      name="description"
+      content="View detailed volunteer profiles from InAmigos Foundation, including roles, contact details, and about sections."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .profile-shell {
+        padding: 120px 0 90px;
+        background:
+          linear-gradient(
+            135deg,
+            rgba(15, 47, 86, 0.96),
+            rgba(11, 191, 138, 0.82)
+          ),
+          url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80")
+            center/cover;
+        color: var(--white);
+      }
+
+      .profile-card {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 30px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 24px;
+        padding: 28px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      }
+
+      .profile-photo {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 22px;
+        border: 6px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .profile-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 18px 0;
+      }
+
+      .profile-badges span {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+
+      .profile-meta {
+        display: grid;
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .meta-item {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+
+      .meta-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .about-section {
+        padding: 90px 0;
+        background: linear-gradient(180deg, var(--bg-light), var(--bg-alt));
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 26px;
+      }
+
+      .story-card,
+      .contact-card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 28px;
+        border: 1px solid #dce9f6;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .contact-list a,
+      .contact-list span {
+        color: var(--text-dark);
+      }
+
+      .contact-list i {
+        color: var(--secondary);
+        width: 18px;
+      }
+
+      .profile-actions {
+        margin-top: 22px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .not-found {
+        padding: 120px 0;
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
+        .profile-card,
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <nav>
+      <div class="nav-container">
+        <a href="index.html#home" class="logo" aria-label="InAmigos home">
+          <img
+            src="https://inamigosfoundation.org.in/public/storage/settings/1744214680.jpg"
+            alt="InAmigos Foundation logo"
+            class="logo-mark"
+          />
+          <span>InAmigos<span class="logo-dot">.</span></span>
+        </a>
+        <a href="join-us.html" class="btn btn-primary btn-small">Join Us</a>
+      </div>
+    </nav>
+
+    <main id="content">
+      <section class="profile-shell">
+        <div class="container">
+          <div id="profileRoot"></div>
+        </div>
+      </section>
+
+      <section class="about-section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Volunteer story</h2>
+            <p>Each volunteer brings a different strength to the foundation.</p>
+          </div>
+          <div class="about-grid">
+            <article class="story-card">
+              <h3 style="color: var(--primary); margin-bottom: 12px">About</h3>
+              <p id="profileAbout" style="color: var(--text-gray)"></p>
+              <div class="profile-actions">
+                <a href="join-us.html" class="btn btn-primary btn-small"
+                  >Join the Team</a
+                >
+                <a
+                  href="index.html#volunteers"
+                  class="btn btn-outline btn-small"
+                  style="color: var(--primary); border-color: var(--primary)"
+                  >Back to Volunteers</a
+                >
+              </div>
+            </article>
+            <aside class="contact-card">
+              <h3 style="color: var(--primary); margin-bottom: 12px">
+                Contact
+              </h3>
+              <div class="contact-list" id="profileContact"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var profiles = {
+          faiz: {
+            name: "Faiz Khan",
+            title: "Volunteer Supervisor, Uttar Pradesh",
+            image:
+              "https://inamigosfoundation.org.in/public/storage/volunteers/1738081237.jpg",
+            badges: [
+              "Volunteer Supervisor",
+              "Uttar Pradesh",
+              "Field Coordination",
+            ],
+            email: "kfaiz3662@gmail.com",
+            phone: "9045903496",
+            address: "India",
+            about:
+              "I am Faiz, a Software Engineer working at a well-known Indian company. I am proud to be part of the InAmigos Foundation, where I work with a dedicated team to support and uplift communities. Our goal is to create meaningful initiatives that bring positive change, promote inclusivity, and provide opportunities for a better future.",
+          },
+          manavi: {
+            name: "Manavi Jaiswal",
+            title: "Junior Volunteer Associate",
+            image:
+              "https://inamigosfoundation.org.in/public/storage/volunteers/1738127845.jpg",
+            badges: ["Junior Volunteer", "Community Support", "Outreach"],
+            email: "manavijaiswal67@gmail.com",
+            phone: "90072 91352",
+            address: "India",
+            about:
+              "This is me, Manavi Jaiswal, a Junior Volunteer Associate at InAmigos Foundation, performing tasks and supporting ongoing projects selflessly. My aim is to serve and make life better for everyone, encourage generosity, and imbibe humanity in society.",
+          },
+          akash: {
+            name: "Akash",
+            title: "Volunteer Associate",
+            image:
+              "https://inamigosfoundation.org.in/public/storage/volunteers/1738080678.jpg",
+            badges: [
+              "Volunteer Associate",
+              "Project Support",
+              "Community Work",
+            ],
+            email: "jhfgjufv@gmail.com",
+            phone: "8569741230",
+            address: "India",
+            about:
+              "At InAmigos Foundation, I have found a community that shares a common passion for making a difference. The experience has been both motivating and fulfilling, as I contribute to projects that leave a lasting impact.",
+          },
+        };
+
+        var params = new URLSearchParams(window.location.search);
+        var profileKey = (params.get("profile") || "faiz").toLowerCase();
+        var profile = profiles[profileKey] || profiles.faiz;
+        var root = document.getElementById("profileRoot");
+        var about = document.getElementById("profileAbout");
+        var contact = document.getElementById("profileContact");
+
+        if (!root || !about || !contact) return;
+
+        root.innerHTML = [
+          '<div class="profile-card">',
+          '  <img class="profile-photo" src="' +
+            profile.image +
+            '" alt="' +
+            profile.name +
+            '" />',
+          "  <div>",
+          '    <p style="text-transform: uppercase; letter-spacing: 2px; color: #d8f5ff; font-weight: 700; margin-bottom: 8px;">Volunteer Profile</p>',
+          '    <h1 style="font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 10px;">' +
+            profile.name +
+            "</h1>",
+          '    <p style="font-size: 1.05rem; color: #eaf7ff;">' +
+            profile.title +
+            "</p>",
+          '    <div class="profile-badges">' +
+            profile.badges
+              .map(function (badge) {
+                return "<span>" + badge + "</span>";
+              })
+              .join("") +
+            "</div>",
+          '    <p style="color: #eef7ff; max-width: 720px;">View the volunteer profile, contribution focus, and contact details in one place. This page is designed locally for the InAmigos site instead of sending visitors away.</p>',
+          "  </div>",
+          "</div>",
+        ].join("");
+
+        about.textContent = profile.about;
+        contact.innerHTML = [
+          '<div><i class="fas fa-envelope"></i> <a href="mailto:' +
+            profile.email +
+            '">' +
+            profile.email +
+            "</a></div>",
+          '<div><i class="fas fa-phone-alt"></i> <a href="tel:' +
+            profile.phone.replace(/\s+/g, "") +
+            '">' +
+            profile.phone +
+            "</a></div>",
+          '<div><i class="fas fa-map-marker-alt"></i> <span>' +
+            profile.address +
+            "</span></div>",
+        ].join("");
+      })();
+    </script>
+  </body>
+</html>

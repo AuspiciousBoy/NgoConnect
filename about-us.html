@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | InAmigos Foundation</title>
+    <meta
+      name="description"
+      content="Learn about the InAmigos Foundation, its mission, founders, certifications, and project areas across community service, education, environment, and women empowerment."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .page-hero {
+        padding: 128px 0 84px;
+        color: var(--white);
+        background: linear-gradient(
+          135deg,
+          rgba(15, 47, 86, 0.96),
+          rgba(11, 191, 138, 0.82)
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page-hero::before,
+      .page-hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .page-hero::before {
+        width: 260px;
+        height: 260px;
+        left: -70px;
+        top: 10px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 176, 32, 0.35),
+          rgba(255, 176, 32, 0)
+        );
+      }
+
+      .page-hero::after {
+        width: 320px;
+        height: 320px;
+        right: -70px;
+        bottom: -90px;
+        background: radial-gradient(
+          circle,
+          rgba(77, 168, 255, 0.32),
+          rgba(77, 168, 255, 0)
+        );
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-grid h1 {
+        font-size: clamp(2.5rem, 5vw, 4.6rem);
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+
+      .hero-grid p {
+        font-size: 1.08rem;
+        color: #e5f4ff;
+        max-width: 660px;
+      }
+
+      .hero-panel {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 24px;
+        padding: 28px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      }
+
+      .hero-panel img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 18px;
+        border: 4px solid rgba(255, 255, 255, 0.85);
+        margin-bottom: 18px;
+      }
+
+      .info-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .info-card {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .info-card strong {
+        display: block;
+        font-size: 1.4rem;
+        margin-bottom: 6px;
+      }
+
+      .section-soft {
+        padding: 90px 0;
+        background: linear-gradient(180deg, var(--bg-light), var(--bg-alt));
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 26px;
+      }
+
+      .panel-card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 28px;
+        border: 1px solid #dce9f6;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .value-card {
+        background: var(--white);
+        border-radius: 18px;
+        padding: 24px;
+        border: 1px solid #dce9f6;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .value-card i {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        color: var(--white);
+        background: linear-gradient(135deg, var(--accent), var(--sun));
+      }
+
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .cert-chip {
+        background: #eef7ff;
+        color: var(--primary-soft);
+        border: 1px solid var(--muted-border);
+        border-radius: 999px;
+        padding: 10px 12px;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .project-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .project-item {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, #f7fbff, #eef6ff);
+        border: 1px solid #d8e6f3;
+      }
+
+      .project-item strong {
+        display: block;
+        color: var(--primary);
+        margin-bottom: 4px;
+      }
+
+      .cta-band {
+        padding: 72px 0;
+        background: linear-gradient(120deg, #0b2546, #155184, #0bbf8a);
+        color: var(--white);
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .about-grid,
+        .values-grid,
+        .info-strip,
+        .cert-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <nav>
+      <div class="nav-container">
+        <a href="index.html#home" class="logo" aria-label="InAmigos home">
+          <img
+            src="https://inamigosfoundation.org.in/public/storage/settings/1744214680.jpg"
+            alt="InAmigos Foundation logo"
+            class="logo-mark"
+          />
+          <span>InAmigos<span class="logo-dot">.</span></span>
+        </a>
+        <div
+          class="nav-links"
+          style="display: flex; align-items: center; gap: 14px"
+        >
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="event.html?event=happiness">Events</a>
+          <a href="join-us.html" class="btn btn-primary btn-small">Join Us</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="content">
+      <section class="page-hero">
+        <div class="container hero-grid">
+          <div>
+            <p
+              style="
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                font-weight: 700;
+                color: #dff6ff;
+              "
+            >
+              About InAmigos Foundation
+            </p>
+            <h1>Built for action, guided by compassion.</h1>
+            <p>
+              InAmigos Foundation is a Section 8 registered non-profit
+              organization based in Bilaspur, Chhattisgarh. It works across food
+              support, education, women empowerment, animal welfare,
+              environmental sustainability, and social inclusion.
+            </p>
+            <div class="info-strip">
+              <div class="info-card">
+                <strong>2020</strong><span>Founded</span>
+              </div>
+              <div class="info-card">
+                <strong>200+</strong><span>Volunteers</span>
+              </div>
+              <div class="info-card">
+                <strong>6</strong><span>Core causes</span>
+              </div>
+              <div class="info-card">
+                <strong>50,000+</strong><span>Beneficiaries</span>
+              </div>
+            </div>
+          </div>
+          <aside class="hero-panel">
+            <img
+              src="https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?auto=format&fit=crop&w=900&q=80"
+              alt="Volunteers working together"
+            />
+            <h2 style="margin-bottom: 8px; color: var(--white)">
+              A youth-run movement with a professional backbone
+            </h2>
+            <p style="color: #eef8ff; margin-bottom: 0">
+              The foundation combines volunteer energy with structured delivery
+              to create tangible community impact.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-soft">
+        <div class="container about-grid">
+          <article class="panel-card">
+            <div
+              class="section-title"
+              style="text-align: left; margin-bottom: 1.3rem"
+            >
+              <h2>Our story</h2>
+            </div>
+            <p style="color: var(--text-gray); margin-bottom: 16px">
+              Founded on September 23, 2020 by Mr. Govind Shukla, the foundation
+              was built to support communities through practical service and
+              transparent action. It is licensed by the Central Government and
+              supported by a growing network of professionals and volunteers.
+            </p>
+            <p style="color: var(--text-gray); margin-bottom: 16px">
+              Its work includes food distribution, education support, women
+              financial independence, animal rescue, plantation drives, and
+              youth skill development. The organization also aligns with broader
+              development goals through CSR partnerships and awareness-driven
+              programs.
+            </p>
+            <div class="cert-grid">
+              <div class="cert-chip">Section 8 Registered</div>
+              <div class="cert-chip">80G & 12A Certified</div>
+              <div class="cert-chip">CSR-1 Registered</div>
+              <div class="cert-chip">NITI Aayog Registered</div>
+              <div class="cert-chip">IAF ISO 9001:2015</div>
+              <div class="cert-chip">Central Government Licensed</div>
+            </div>
+          </article>
+
+          <aside class="panel-card">
+            <div
+              class="section-title"
+              style="text-align: left; margin-bottom: 1.3rem"
+            >
+              <h2>Our causes</h2>
+            </div>
+            <div class="project-list">
+              <div class="project-item">
+                <strong>Project Sewa</strong
+                ><span>Relief support through food and essentials.</span>
+              </div>
+              <div class="project-item">
+                <strong>Project Bachpanshala</strong
+                ><span>Quality education for underprivileged children.</span>
+              </div>
+              <div class="project-item">
+                <strong>Project Jeev</strong
+                ><span>Animal rescue, protection, and feeding support.</span>
+              </div>
+              <div class="project-item">
+                <strong>Project Udaan</strong
+                ><span>Skill-building and women financial independence.</span>
+              </div>
+              <div class="project-item">
+                <strong>Project Prakriti</strong
+                ><span>Tree plantation and environmental action.</span>
+              </div>
+              <div class="project-item">
+                <strong>Project Vikas</strong
+                ><span>Youth employability and modern skills training.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section
+        class="section-soft"
+        style="background: linear-gradient(180deg, #f2f9ff, #eaf6ff)"
+      >
+        <div class="container">
+          <div class="section-title">
+            <h2>What drives us</h2>
+            <p>Values that shape every activity, event, and partnership.</p>
+          </div>
+          <div class="values-grid">
+            <article class="value-card">
+              <i class="fas fa-heart"></i>
+              <h3 style="color: var(--primary); margin-bottom: 10px">
+                Compassion
+              </h3>
+              <p style="color: var(--text-gray)">
+                We start with people, needs, and dignity at the center of every
+                initiative.
+              </p>
+            </article>
+            <article class="value-card">
+              <i class="fas fa-satellite-dish"></i>
+              <h3 style="color: var(--primary); margin-bottom: 10px">
+                Transparency
+              </h3>
+              <p style="color: var(--text-gray)">
+                We aim for visible, accountable action that supporters can
+                understand and trust.
+              </p>
+            </article>
+            <article class="value-card">
+              <i class="fas fa-seedling"></i>
+              <h3 style="color: var(--primary); margin-bottom: 10px">Growth</h3>
+              <p style="color: var(--text-gray)">
+                We focus on long-term impact through learning, skills,
+                environment, and opportunity.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container">
+          <h2
+            style="font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 12px"
+          >
+            Join our growing family of changemakers.
+          </h2>
+          <p style="margin-bottom: 24px; color: #eaf7ff; font-size: 1.05rem">
+            Help us expand education, service, and community work across India.
+          </p>
+          <a
+            href="join-us.html"
+            class="btn"
+            style="background: var(--white); color: var(--primary)"
+            >Become A Volunteer</a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
